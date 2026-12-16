@@ -33,18 +33,24 @@ export default function ProjectsBento() {
 
   const touchStartX = useRef<number>(0);
   const touchStartY = useRef<number>(0);
+  const lastTouchTimeRef = useRef<number>(0);
+
+  const isRecentTouch = () => Date.now() - lastTouchTimeRef.current < 800;
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    lastTouchTimeRef.current = Date.now();
     touchStartX.current = e.touches[0].clientX;
     touchStartY.current = e.touches[0].clientY;
   };
 
-  const handleTouchEnd = (e: React.TouchEvent, project: ProjectItem) => {
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    lastTouchTimeRef.current = Date.now();
     const deltaX = e.changedTouches[0].clientX - touchStartX.current;
     const deltaY = e.changedTouches[0].clientY - touchStartY.current;
 
     // Horizontal swipe gesture (> 40px horizontal movement)
     if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+      e.preventDefault();
       const currentIndex = PROJECTS.findIndex((p) => p.id === openId);
       if (deltaX < 0) {
         // Swiped Left -> go to next project
@@ -55,12 +61,6 @@ export default function ProjectsBento() {
         const prev = PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
         setOpenId(prev.id);
       }
-      return;
-    }
-
-    // Tap on mobile (touch moved less than 12px)
-    if (Math.abs(deltaX) < 12 && Math.abs(deltaY) < 12) {
-      handlePanelClick(project);
     }
   };
 
@@ -143,9 +143,13 @@ export default function ProjectsBento() {
               suppressHydrationWarning
               onClick={() => handlePanelClick(project)}
               onTouchStart={handleTouchStart}
-              onTouchEnd={(e) => handleTouchEnd(e, project)}
-              onMouseEnter={() => setOpenId(project.id)}
-              onFocus={() => setOpenId(project.id)}
+              onTouchEnd={handleTouchEnd}
+              onMouseEnter={() => {
+                if (!isRecentTouch()) setOpenId(project.id);
+              }}
+              onFocus={() => {
+                if (!isRecentTouch()) setOpenId(project.id);
+              }}
               onKeyDown={(e) => handleKeyDown(e, project)}
               className={`accordion-panel relative rounded-[16px] overflow-hidden cursor-pointer select-none border bg-[#121214] dark:bg-[#121214] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A1A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] ${
                 isOpen
@@ -236,7 +240,7 @@ export default function ProjectsBento() {
                       rel="noopener noreferrer"
                       suppressHydrationWarning
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/20 hover:border-white/50 text-white text-xs font-medium tracking-wide transition-colors cursor-pointer bg-black/40 backdrop-blur-sm active:scale-95"
+                      className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/20 hover:border-white/50 text-white text-xs font-medium tracking-wide transition-colors cursor-pointer bg-black/40 backdrop-blur-sm active:scale-95"
                       aria-label={`Live demo for ${project.title}`}
                     >
                       <span>Live Demo</span>
@@ -251,7 +255,7 @@ export default function ProjectsBento() {
                       rel="noopener noreferrer"
                       suppressHydrationWarning
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/20 hover:border-white/50 text-white text-xs font-medium tracking-wide transition-colors cursor-pointer bg-black/40 backdrop-blur-sm active:scale-95"
+                      className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/20 hover:border-white/50 text-white text-xs font-medium tracking-wide transition-colors cursor-pointer bg-black/40 backdrop-blur-sm active:scale-95"
                       aria-label={`GitHub repository for ${project.title}`}
                     >
                       <GithubIcon className="w-3.5 h-3.5 text-zinc-400" />

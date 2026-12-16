@@ -186,7 +186,7 @@ export default function ProjectDetailModal({
         animate={shouldReduceMotion ? { opacity: 1 } : { y: 0 }}
         exit={shouldReduceMotion ? { opacity: 0 } : { y: '100%' }}
         transition={{ duration: 0.6, ease: EASING }}
-        className="fixed inset-0 z-50 overflow-y-auto bg-[#0A0A0A] text-white flex flex-col selection:bg-[#FF6A1A]/30 selection:text-white"
+        className="fixed inset-0 z-[110] overflow-y-auto bg-[#0A0A0A] text-white flex flex-col selection:bg-[#FF6A1A]/30 selection:text-white"
       >
         {/* Sticky Top Header Bar */}
         <div className="sticky top-0 z-30 px-6 sm:px-12 lg:px-20 py-4 bg-[#0A0A0A]/95 backdrop-blur-xl border-b border-white/[0.08] flex items-center justify-between">
