@@ -157,12 +157,12 @@
 
 .isDone .iconLink:hover {
   transform: translateY(-2px);
-  border-color: #FF6A1A;
-  color: #FF6A1A;
+  border-color: #93C572;
+  color: #93C572;
 }
 
 .isDone .iconLink:focus-visible {
-  outline: 2px solid #FF6A1A;
+  outline: 2px solid #93C572;
   outline-offset: 3px;
 }
 

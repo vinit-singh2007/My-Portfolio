@@ -151,9 +151,9 @@ export default function ProjectsBento() {
                 if (!isRecentTouch()) setOpenId(project.id);
               }}
               onKeyDown={(e) => handleKeyDown(e, project)}
-              className={`accordion-panel relative rounded-[16px] overflow-hidden cursor-pointer select-none border bg-[#121214] dark:bg-[#121214] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A1A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] ${
+              className={`accordion-panel relative rounded-[16px] overflow-hidden cursor-pointer select-none border bg-[#121214] dark:bg-[#121214] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] ${
                 isOpen
-                  ? 'is-open border-[#FF6A1A] shadow-[0_0_24px_rgba(255,106,26,0.18)]'
+                  ? 'is-open border-[#93C572] shadow-[0_0_24px_rgba(147,197,114,0.18)]'
                   : 'is-collapsed border-white/10 dark:border-white/10 hover:border-white/20'
               }`}
             >
@@ -218,7 +218,7 @@ export default function ProjectsBento() {
                   {project.techStack.join(' • ')}
                 </p>
 
-                {/* Actions: View Case Study (Orange) + Outlined Demo / GitHub */}
+                {/* Actions: View Case Study (Pista) + Outlined Demo / GitHub */}
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button
                     type="button"
@@ -227,7 +227,7 @@ export default function ProjectsBento() {
                       e.stopPropagation();
                       setSelectedProject(project);
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FF6A1A] hover:bg-[#e55a10] text-black font-semibold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#93C572] hover:bg-[#7FB45D] text-black font-semibold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
                   >
                     <span>View case study</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -281,7 +281,7 @@ export default function ProjectsBento() {
               onClick={() => setOpenId(p.id)}
               aria-label={`Open ${p.title}`}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                isActive ? 'w-6 bg-[#FF6A1A]' : 'w-1.5 bg-white/20 hover:bg-white/40'
+                isActive ? 'w-6 bg-[#93C572]' : 'w-1.5 bg-white/20 hover:bg-white/40'
               }`}
             />
           );

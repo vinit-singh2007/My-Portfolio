@@ -1,5 +1,5 @@
 .page {
-  --accent: #ff6a1a;
+  --accent: #93C572;
   --a: 0.1;
   position: relative;
   isolation: isolate;
@@ -52,7 +52,7 @@
 }
 .tag {
   font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: #fff; background: rgba(255, 106, 26, 0.9);
+  text-transform: uppercase; color: #0a0a0a; font-weight: 600; background: rgba(147, 197, 114, 0.92);
   padding: 6px 12px; border-radius: 6px; align-self: flex-start; margin-bottom: 18px;
 }
 .hero h1 {

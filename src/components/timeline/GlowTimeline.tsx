@@ -112,7 +112,7 @@ export default function GlowTimeline() {
       {/* ── Background Detail 1: Subtle Drifting Ambient Glows ── */}
       {!shouldReduceMotion && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden select-none -z-10">
-          <div className="absolute -top-10 left-1/4 w-[360px] h-[360px] rounded-full bg-[#f97316]/[0.07] blur-[90px] animate-timeline-drift-a" />
+          <div className="absolute -top-10 left-1/4 w-[360px] h-[360px] rounded-full bg-[#93C572]/[0.07] blur-[90px] animate-timeline-drift-a" />
           <div className="absolute top-1/2 right-1/4 w-[340px] h-[340px] rounded-full bg-rose-500/[0.05] blur-[90px] animate-timeline-drift-b" />
         </div>
       )}
@@ -140,7 +140,7 @@ export default function GlowTimeline() {
       {/* Clean, Simple Progress Line (2px wide, elegant gradient, no heavy glare or white dot) */}
       <div
         ref={fillLineRef}
-        className="absolute top-10 left-6 md:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#fdba74] to-[#f97316] origin-top transition-none pointer-events-none z-10 shadow-[0_0_8px_rgba(249,115,22,0.45)] rounded-full"
+        className="absolute top-10 left-6 md:left-1/2 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#C5E5AD] to-[#93C572] origin-top transition-none pointer-events-none z-10 shadow-[0_0_8px_rgba(147,197,114,0.45)] rounded-full"
         style={{ height: shouldReduceMotion ? '100%' : '0px' }}
       />
 
@@ -173,16 +173,16 @@ export default function GlowTimeline() {
               style={{
                 backgroundColor: '#0a0a0a',
                 borderWidth: '2px',
-                borderColor: isPresentActive ? '#f97316' : 'rgba(255,255,255,0.2)',
-                boxShadow: isPresentActive ? '0 0 14px rgba(249,115,22,0.45)' : 'none',
+                borderColor: isPresentActive ? '#93C572' : 'rgba(255,255,255,0.2)',
+                boxShadow: isPresentActive ? '0 0 14px rgba(147,197,114,0.45)' : 'none',
               }}
             >
               {isPresentActive && !shouldReduceMotion && (
-                <span className="absolute inset-0 rounded-full border border-[#f97316] animate-timeline-ripple pointer-events-none" />
+                <span className="absolute inset-0 rounded-full border border-[#93C572] animate-timeline-ripple pointer-events-none" />
               )}
               <span
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  isPresentActive ? 'bg-[#f97316] scale-100' : 'bg-transparent scale-0'
+                  isPresentActive ? 'bg-[#93C572] scale-100' : 'bg-transparent scale-0'
                 }`}
               />
             </div>
@@ -192,7 +192,7 @@ export default function GlowTimeline() {
           <div className="w-full flex justify-start pl-8 min-w-0">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#121215]/90 backdrop-blur-md shadow-lg">
               <span className="relative flex h-2 w-2">
-                <span className="w-2 h-2 rounded-full bg-[#f97316] animate-timeline-pulse-dot" />
+                <span className="w-2 h-2 rounded-full bg-[#93C572] animate-timeline-pulse-dot" />
               </span>
               <span className="text-xs font-mono font-bold tracking-widest text-zinc-300 uppercase">
                 PRESENT
@@ -210,16 +210,16 @@ export default function GlowTimeline() {
               style={{
                 backgroundColor: '#0a0a0a',
                 borderWidth: '2px',
-                borderColor: isPresentActive ? '#f97316' : 'rgba(255,255,255,0.2)',
-                boxShadow: isPresentActive ? '0 0 14px rgba(249,115,22,0.45)' : 'none',
+                borderColor: isPresentActive ? '#93C572' : 'rgba(255,255,255,0.2)',
+                boxShadow: isPresentActive ? '0 0 14px rgba(147,197,114,0.45)' : 'none',
               }}
             >
               {isPresentActive && !shouldReduceMotion && (
-                <span className="absolute inset-0 rounded-full border border-[#f97316] animate-timeline-ripple pointer-events-none" />
+                <span className="absolute inset-0 rounded-full border border-[#93C572] animate-timeline-ripple pointer-events-none" />
               )}
               <span
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  isPresentActive ? 'bg-[#f97316] scale-100' : 'bg-transparent scale-0'
+                  isPresentActive ? 'bg-[#93C572] scale-100' : 'bg-transparent scale-0'
                 }`}
               />
             </div>
@@ -228,7 +228,7 @@ export default function GlowTimeline() {
           {/* Mobile PRESENT pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/10 bg-[#121215]/90 backdrop-blur-md shadow-lg">
             <span className="relative flex h-2 w-2">
-              <span className="w-2 h-2 rounded-full bg-[#f97316] animate-timeline-pulse-dot" />
+              <span className="w-2 h-2 rounded-full bg-[#93C572] animate-timeline-pulse-dot" />
             </span>
             <span className="text-xs font-mono font-bold tracking-widest text-zinc-300 uppercase">
               PRESENT

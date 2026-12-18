@@ -149,15 +149,15 @@ export default function TimelineCard({ entry, isActive, align }: TimelineCardPro
         }}
         className="timeline-glow-card w-full p-6 sm:p-7 relative select-none rounded-[20px] shadow-2xl"
       >
-        {/* Top Shimmer: 1px orange gradient line sweeping once across top edge */}
+        {/* Top Shimmer: 1px pista gradient line sweeping once across top edge */}
         {isActive && !shouldReduceMotion && (
           <div className="absolute top-0 inset-x-0 h-[1px] overflow-hidden pointer-events-none">
-            <div className="absolute top-0 h-[1px] w-2/3 bg-gradient-to-r from-transparent via-[#f97316] to-transparent animate-timeline-shimmer shadow-[0_0_8px_#f97316]" />
+            <div className="absolute top-0 h-[1px] w-2/3 bg-gradient-to-r from-transparent via-[#93C572] to-transparent animate-timeline-shimmer shadow-[0_0_8px_#93C572]" />
           </div>
         )}
 
         {/* Ambient Corner Glow on Hover */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br from-[#f97316]/20 via-[#f97316]/5 to-transparent blur-2xl pointer-events-none opacity-20 group-hover:opacity-70 transition-all duration-500" />
+        <div className="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-gradient-to-br from-[#93C572]/20 via-[#93C572]/5 to-transparent blur-2xl pointer-events-none opacity-20 group-hover:opacity-70 transition-all duration-500" />
 
         {/* ── Staggered Content Elements ── */}
         <div className="relative z-10 space-y-4">
@@ -168,18 +168,18 @@ export default function TimelineCard({ entry, isActive, align }: TimelineCardPro
             transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-wrap items-center gap-3"
           >
-            {/* Date Pill with Pulsing Orange Dot for Present */}
+            {/* Date Pill with Pulsing Pista Dot for Present */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.04] text-xs font-mono text-zinc-300">
               {isPresent && (
                 <span className="relative flex h-2 w-2">
-                  <span className="w-2 h-2 rounded-full bg-[#f97316] animate-timeline-pulse-dot" />
+                  <span className="w-2 h-2 rounded-full bg-[#93C572] animate-timeline-pulse-dot" />
                 </span>
               )}
               <time dateTime={entry.startDateStr}>{entry.duration}</time>
             </div>
 
             {/* Dynamic Duration Counter */}
-            <span className="text-xs font-mono font-semibold tracking-wider text-[#f97316] bg-[#f97316]/10 px-2.5 py-1 rounded-md border border-[#f97316]/20">
+            <span className="text-xs font-mono font-semibold tracking-wider text-[#93C572] bg-[#93C572]/10 px-2.5 py-1 rounded-md border border-[#93C572]/20">
               {formatMonths(displayedMonths)}
             </span>
           </motion.div>
@@ -202,7 +202,7 @@ export default function TimelineCard({ entry, isActive, align }: TimelineCardPro
             className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-zinc-300"
           >
             {/* 22px Rounded Square Monogram */}
-            <span className="w-[22px] h-[22px] rounded-[5px] bg-[#f97316]/15 border border-[#f97316]/40 text-[#f97316] text-[10px] font-mono font-bold flex items-center justify-center flex-shrink-0">
+            <span className="w-[22px] h-[22px] rounded-[5px] bg-[#93C572]/15 border border-[#93C572]/40 text-[#93C572] text-[10px] font-mono font-bold flex items-center justify-center flex-shrink-0">
               {entry.monogram}
             </span>
             <span className="truncate">{entry.company}</span>

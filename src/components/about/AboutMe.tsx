@@ -110,7 +110,7 @@ function CrescentMoonIcon() {
       height="52"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#FF6A1A"
+      stroke="#93C572"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -448,9 +448,9 @@ export default function AboutMe() {
               fontWeight: 700,
               textTransform: 'uppercase',
               letterSpacing: '0.1em',
-              color: '#FF6A1A',
-              background: 'rgba(255,106,26,0.1)',
-              border: '1px solid rgba(255,106,26,0.25)',
+              color: '#93C572',
+              background: 'rgba(147,197,114,0.1)',
+              border: '1px solid rgba(147,197,114,0.25)',
               borderRadius: '9999px',
               padding: '3px 10px',
             }}

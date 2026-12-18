@@ -108,7 +108,7 @@
 }
 
 .back:hover {
-  color: #e8651a;
+  color: #93C572;
 }
 
 .count {
@@ -254,9 +254,9 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: rgba(232, 101, 26, 0.1);
-  border: 1px solid rgba(232, 101, 26, 0.4);
-  color: #e8651a;
+  background: rgba(147, 197, 114, 0.1);
+  border: 1px solid rgba(147, 197, 114, 0.4);
+  color: #93C572;
   display: grid;
   place-items: center;
   font: 500 13px monospace;
@@ -297,8 +297,8 @@ ul.plain li {
 }
 
 .callout {
-  border-left: 3px solid #e8651a;
-  background: rgba(232, 101, 26, 0.1);
+  border-left: 3px solid #93C572;
+  background: rgba(147, 197, 114, 0.1);
   padding: 14px 18px;
   border-radius: 0 14px 14px 0;
   color: #fff;
@@ -329,8 +329,9 @@ ul.plain li {
 }
 
 .nav button:hover:not(:disabled) {
-  background: #e8651a;
-  border-color: #e8651a;
+  background: #93C572;
+  border-color: #93C572;
+  color: #0a0a0a;
 }
 
 .nav button:disabled {
@@ -339,7 +340,7 @@ ul.plain li {
 }
 
 .nav button:focus-visible {
-  outline: 2px solid #e8651a;
+  outline: 2px solid #93C572;
   outline-offset: 2px;
 }
 
@@ -360,7 +361,7 @@ ul.plain li {
 .dots i.on {
   width: 22px;
   border-radius: 4px;
-  background: #e8651a;
+  background: #93C572;
 }
 
 .slide a {
@@ -371,8 +372,8 @@ ul.plain li {
 }
 
 .slide a:hover {
-  color: #e8651a;
-  border-color: #e8651a;
+  color: #93C572;
+  border-color: #93C572;
 }
 
 .wrap {
@@ -829,6 +830,6 @@ ul.plain li {
 }
 
 .blog-back-pill:hover {
-  border-color: #e8651a;
-  color: #e8651a;
+  border-color: #93C572;
+  color: #93C572;
 }

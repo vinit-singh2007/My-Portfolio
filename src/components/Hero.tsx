@@ -155,7 +155,7 @@ export default function Hero() {
             {displayedHeadline}
             {!headlineDone && (
               <span
-                className="inline-block w-[3px] sm:w-[5px] h-[0.85em] bg-[#FF6A1A] ml-1.5 animate-pulse align-middle"
+                className="inline-block w-[3px] sm:w-[5px] h-[0.85em] bg-[#93C572] ml-1.5 animate-pulse align-middle"
                 aria-hidden="true"
               />
             )}
@@ -178,7 +178,7 @@ export default function Hero() {
           <p className="text-xs sm:text-sm md:text-base text-zinc-400 font-light leading-relaxed max-w-xl min-h-[3.6em] sm:min-h-[4em]">
             {displayedText.length > 0 && (
               <>
-                <span className="text-[#f97316]">
+                <span className="text-[#93C572]">
                   {displayedText.slice(0, Math.min(displayedText.length, ORANGE_WORD.length))}
                 </span>
                 {displayedText.slice(ORANGE_WORD.length)}

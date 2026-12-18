@@ -202,7 +202,7 @@ function formatDate(dateStr: string): string {
 
 /**
  * Placeholder component when a post has no cover image:
- * A subtle dark grid pattern with an orange accent glow.
+ * A subtle dark grid pattern with a pista accent glow.
  */
 function PlaceholderCover() {
   return (
@@ -214,7 +214,7 @@ function PlaceholderCover() {
           backgroundSize: '16px 16px',
         }}
       />
-      <div className="w-24 h-24 rounded-full bg-[#e8651a]/20 blur-xl pointer-events-none" />
+      <div className="w-24 h-24 rounded-full bg-[#93C572]/20 blur-xl pointer-events-none" />
       <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-widest relative z-10 select-none">
         Article Cover
       </span>
@@ -277,7 +277,7 @@ export default function Blog() {
           whileInView={shouldReduceMotion ? {} : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="text-xs font-mono uppercase tracking-[0.25em] text-[#FF6A1A] font-semibold mb-2.5"
+          className="text-xs font-mono uppercase tracking-[0.25em] text-[#93C572] font-semibold mb-2.5"
         >
           INSIGHTS &amp; ARTICLES
         </motion.p>
@@ -392,15 +392,15 @@ export default function Blog() {
                     setHoveredIndex(null);
                   }}
                   aria-label={`Read article: ${post.title}`}
-                  className="fanned-card absolute block rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e8651a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a] cursor-pointer"
+                  className="fanned-card absolute block rounded-[28px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a] cursor-pointer"
                   style={{
                     width: '330px',
                     height: '430px',
                     backgroundColor: '#101010',
-                    border: isHovered ? '1px solid #e8651a' : '1px solid #262626',
+                    border: isHovered ? '1px solid #93C572' : '1px solid #262626',
                     borderRadius: '28px',
                     boxShadow: isHovered
-                      ? '0 32px 70px rgba(0,0,0,0.7), 0 0 30px rgba(232,101,26,0.18)'
+                      ? '0 32px 70px rgba(0,0,0,0.7), 0 0 30px rgba(147,197,114,0.18)'
                       : '0 28px 60px rgba(0,0,0,0.5)',
                     transform: transformStr,
                     zIndex: zIndexVal,
@@ -449,8 +449,8 @@ export default function Blog() {
                         <div
                           className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300"
                           style={{
-                            backgroundColor: isHovered ? '#e8651a' : 'rgba(0, 0, 0, 0.45)',
-                            borderColor: isHovered ? '#e8651a' : 'rgba(255, 255, 255, 0.2)',
+                            backgroundColor: isHovered ? '#93C572' : 'rgba(0, 0, 0, 0.45)',
+                            borderColor: isHovered ? '#93C572' : 'rgba(255, 255, 255, 0.2)',
                             borderWidth: '1px',
                             borderStyle: 'solid',
                             color: isHovered ? '#000000' : '#ffffff',
@@ -534,7 +534,7 @@ export default function Blog() {
               className="p-1 cursor-pointer focus:outline-none"
             >
               <div
-                className={`h-1.5 rounded-full transition-all duration-300 ${i === startIndex ? 'w-6 bg-[#e8651a]' : 'w-1.5 bg-zinc-700 hover:bg-zinc-500'
+                className={`h-1.5 rounded-full transition-all duration-300 ${i === startIndex ? 'w-6 bg-[#93C572]' : 'w-1.5 bg-zinc-700 hover:bg-zinc-500'
                   }`}
               />
             </button>
@@ -565,7 +565,7 @@ export default function Blog() {
               onClick={() => setActivePost(null)}
               suppressHydrationWarning
               aria-label="Back to blog"
-              className="fixed left-4 top-4 z-[150] text-white text-[14px] px-4 py-2 rounded-full border border-white/20 bg-[#0a0e12]/50 backdrop-blur-md hover:border-[#e8651a] hover:text-[#e8651a] transition-colors cursor-pointer"
+              className="fixed left-4 top-4 z-[150] text-white text-[14px] px-4 py-2 rounded-full border border-white/20 bg-[#0a0e12]/50 backdrop-blur-md hover:border-[#93C572] hover:text-[#93C572] transition-colors cursor-pointer"
             >
               &larr; Blog
             </button>
@@ -679,7 +679,7 @@ export default function Blog() {
                     >
                       <div
                         className={`h-1.5 rounded-full transition-all duration-300 ${idx === activeSlideIndex
-                            ? 'w-6 bg-[#e8651a]'
+                            ? 'w-6 bg-[#93C572]'
                             : 'w-1.5 bg-zinc-600 hover:bg-zinc-400'
                           }`}
                       />

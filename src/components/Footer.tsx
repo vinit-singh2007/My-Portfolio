@@ -54,10 +54,10 @@ export default function Footer() {
             <button
               suppressHydrationWarning
               onClick={() => scrollTo('hero')}
-              className="flex items-center gap-2.5 py-0.5 rounded-lg group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+              className="flex items-center gap-2.5 py-0.5 rounded-lg group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572]"
               aria-label="Scroll to top"
             >
-              <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-lg overflow-hidden border border-white/15 flex items-center justify-center bg-[#0E0E0E] shadow-sm group-hover:border-[#FF6A1A]/40 group-hover:shadow-[0_0_12px_rgba(255,106,26,0.2)] transition-all duration-300">
+              <div className="relative w-7 h-7 sm:w-8 sm:h-8 rounded-lg overflow-hidden border border-white/15 flex items-center justify-center bg-[#0E0E0E] shadow-sm group-hover:border-[#93C572]/40 group-hover:shadow-[0_0_12px_rgba(147,197,114,0.2)] transition-all duration-300">
                 <Image
                   src="/logo.png"
                   alt="AxeVin Logo"
@@ -81,7 +81,7 @@ export default function Footer() {
               suppressHydrationWarning
               type="button"
               onClick={() => scrollTo('skills')}
-              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded px-1 -mx-1"
+              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] rounded px-1 -mx-1"
             >
               Skills
             </button>
@@ -89,7 +89,7 @@ export default function Footer() {
               suppressHydrationWarning
               type="button"
               onClick={() => scrollTo('projects')}
-              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded px-1 -mx-1"
+              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] rounded px-1 -mx-1"
             >
               Projects
             </button>
@@ -97,7 +97,7 @@ export default function Footer() {
               suppressHydrationWarning
               type="button"
               onClick={() => scrollTo('experience')}
-              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded px-1 -mx-1"
+              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] rounded px-1 -mx-1"
             >
               Work History
             </button>
@@ -105,7 +105,7 @@ export default function Footer() {
               suppressHydrationWarning
               type="button"
               onClick={() => scrollTo('contact')}
-              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded px-1 -mx-1"
+              className="footer-nav-link focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] rounded px-1 -mx-1"
             >
               Contact
             </button>

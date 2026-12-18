@@ -14,7 +14,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.6 }}
-          className="text-xs font-mono uppercase tracking-[0.25em] text-[#FF6A1A] font-semibold mb-2.5"
+          className="text-xs font-mono uppercase tracking-[0.25em] text-[#93C572] font-semibold mb-2.5"
         >
           WHAT I&apos;VE BUILT
         </motion.p>

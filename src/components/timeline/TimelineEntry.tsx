@@ -60,16 +60,16 @@ export default function TimelineEntry({
             style={{
               backgroundColor: '#0a0a0a',
               borderWidth: '2px',
-              borderColor: isActive ? '#f97316' : 'rgba(255,255,255,0.2)',
-              boxShadow: isActive ? '0 0 14px rgba(249,115,22,0.45)' : 'none',
+              borderColor: isActive ? '#93C572' : 'rgba(255,255,255,0.2)',
+              boxShadow: isActive ? '0 0 14px rgba(147,197,114,0.45)' : 'none',
             }}
           >
             {/* Ripple Ring Expanding and Fading when Active */}
             {isActive && !shouldReduceMotion && (
-              <span className="absolute inset-0 rounded-full border border-[#f97316] animate-timeline-ripple pointer-events-none" />
+              <span className="absolute inset-0 rounded-full border border-[#93C572] animate-timeline-ripple pointer-events-none" />
             )}
 
-            {/* Inner Orange Dot (scales in with springy ease) */}
+            {/* Inner Pista Dot (scales in with springy ease) */}
             <motion.span
               initial={false}
               animate={isActive ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
@@ -77,7 +77,7 @@ export default function TimelineEntry({
                 duration: 0.5,
                 ease: [0.3, 1.6, 0.5, 1],
               }}
-              className="w-2 h-2 rounded-full bg-[#f97316]"
+              className="w-2 h-2 rounded-full bg-[#93C572]"
             />
           </div>
         </div>
@@ -116,18 +116,18 @@ export default function TimelineEntry({
             style={{
               backgroundColor: '#0a0a0a',
               borderWidth: '2px',
-              borderColor: isActive ? '#f97316' : 'rgba(255,255,255,0.2)',
-              boxShadow: isActive ? '0 0 14px rgba(249,115,22,0.45)' : 'none',
+              borderColor: isActive ? '#93C572' : 'rgba(255,255,255,0.2)',
+              boxShadow: isActive ? '0 0 14px rgba(147,197,114,0.45)' : 'none',
             }}
           >
             {isActive && !shouldReduceMotion && (
-              <span className="absolute inset-0 rounded-full border border-[#f97316] animate-timeline-ripple pointer-events-none" />
+              <span className="absolute inset-0 rounded-full border border-[#93C572] animate-timeline-ripple pointer-events-none" />
             )}
             <motion.span
               initial={false}
               animate={isActive ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
               transition={{ duration: 0.5, ease: [0.3, 1.6, 0.5, 1] }}
-              className="w-2 h-2 rounded-full bg-[#f97316]"
+              className="w-2 h-2 rounded-full bg-[#93C572]"
             />
           </div>
         </div>

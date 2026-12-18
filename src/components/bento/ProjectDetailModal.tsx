@@ -118,7 +118,7 @@ function TypewriterHighlights({
           HIGHLIGHTS
         </h3>
         {isTyping && (
-          <span className="text-[10px] font-mono text-[#FF6A1A] animate-pulse">
+          <span className="text-[10px] font-mono text-[#93C572] animate-pulse">
             typing...
           </span>
         )}
@@ -129,11 +129,11 @@ function TypewriterHighlights({
             key={idx}
             className="py-3 flex items-start gap-3 text-xs sm:text-sm text-zinc-300 leading-relaxed font-light"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF6A1A] mt-2 flex-shrink-0" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#93C572] mt-2 flex-shrink-0" />
             <span>
               {text}
               {isTyping && idx === currentLineIndex && (
-                <span className="inline-block w-[2px] h-[1.1em] bg-[#FF6A1A] ml-1 animate-pulse align-middle" />
+                <span className="inline-block w-[2px] h-[1.1em] bg-[#93C572] ml-1 animate-pulse align-middle" />
               )}
             </span>
           </li>
@@ -186,7 +186,7 @@ export default function ProjectDetailModal({
         animate={shouldReduceMotion ? { opacity: 1 } : { y: 0 }}
         exit={shouldReduceMotion ? { opacity: 0 } : { y: '100%' }}
         transition={{ duration: 0.6, ease: EASING }}
-        className="fixed inset-0 z-[110] overflow-y-auto bg-[#0A0A0A] text-white flex flex-col selection:bg-[#FF6A1A]/30 selection:text-white"
+        className="fixed inset-0 z-[110] overflow-y-auto bg-[#0A0A0A] text-white flex flex-col selection:bg-[#93C572]/30 selection:text-white"
       >
         {/* Sticky Top Header Bar */}
         <div className="sticky top-0 z-30 px-6 sm:px-12 lg:px-20 py-4 bg-[#0A0A0A]/95 backdrop-blur-xl border-b border-white/[0.08] flex items-center justify-between">
@@ -194,7 +194,7 @@ export default function ProjectDetailModal({
             suppressHydrationWarning
             ref={backBtnRef}
             onClick={onClose}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#FF6A1A] hover:text-black hover:border-[#FF6A1A] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A1A]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#93C572] hover:text-black hover:border-[#93C572] transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572]"
             aria-label="Back to projects"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export default function ProjectDetailModal({
             {/* Right Column: Complete Information */}
             <div className="space-y-8">
               {/* Category */}
-              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#FF6A1A] block">
+              <span className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#93C572] block">
                 {project.category}
               </span>
 
@@ -279,7 +279,7 @@ export default function ProjectDetailModal({
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF6A1A] text-black font-semibold text-xs tracking-wider uppercase hover:bg-[#e55a10] transition-colors shadow-lg shadow-[#FF6A1A]/20 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#93C572] text-black font-semibold text-xs tracking-wider uppercase hover:bg-[#7FB45D] transition-colors shadow-lg shadow-[#93C572]/20 cursor-pointer"
                   >
                     <span>Live demo</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -291,7 +291,7 @@ export default function ProjectDetailModal({
                     href={project.repo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white font-medium text-xs tracking-wider uppercase hover:border-[#FF6A1A] hover:text-[#FF6A1A] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white font-medium text-xs tracking-wider uppercase hover:border-[#93C572] hover:text-[#93C572] transition-colors cursor-pointer"
                   >
                     <GithubIcon className="w-4 h-4" />
                     <span>GitHub</span>
@@ -308,16 +308,16 @@ export default function ProjectDetailModal({
                 suppressHydrationWarning
                 type="button"
                 onClick={onNextProject}
-                className="group flex flex-col text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6A1A] rounded-lg p-2"
+                className="group flex flex-col text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] rounded-lg p-2"
               >
                 <span className="text-xs font-mono uppercase tracking-[0.2em] text-zinc-500 mb-2">
                   Next project
                 </span>
                 <div className="flex items-center gap-4">
-                  <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-white group-hover:text-[#FF6A1A] transition-colors duration-300">
+                  <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-white group-hover:text-[#93C572] transition-colors duration-300">
                     {nextProjectTitle}
                   </span>
-                  <ArrowRight className="w-5 h-5 text-zinc-400 group-hover:text-[#FF6A1A] group-hover:translate-x-2 transition-all duration-300" />
+                  <ArrowRight className="w-5 h-5 text-zinc-400 group-hover:text-[#93C572] group-hover:translate-x-2 transition-all duration-300" />
                 </div>
               </button>
             </div>

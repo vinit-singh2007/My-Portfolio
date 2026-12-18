@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 
 const CONFIG = {
   ink: "130, 130, 130",   // base stroke colour (dark grey)
-  acc: "#f07a1f",         // accent stroke colour (warm orange)
+  acc: "#93C572",         // accent stroke colour (pista green)
   pen: "205, 205, 205",   // pen tip dot colour
   lineWidth: 1.4,
   buildMs: 1500,          // time to sketch the shape

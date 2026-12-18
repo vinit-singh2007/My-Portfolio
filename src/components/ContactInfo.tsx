@@ -172,8 +172,8 @@ export default function ContactInfo() {
               aria-label="Copy email address"
               className={`ml-auto flex-shrink-0 self-center text-xs font-medium px-[13px] py-[5px] rounded-full transition-all duration-200 relative z-10 select-none ${
                 copied
-                  ? 'bg-[#f97316] text-[#0a0a0a] border border-[#f97316] font-semibold'
-                  : 'border border-white/[0.18] text-[#d4d4de] hover:border-[#f97316] hover:text-white bg-transparent'
+                  ? 'bg-[#93C572] text-[#0a0a0a] border border-[#93C572] font-semibold'
+                  : 'border border-white/[0.18] text-[#d4d4de] hover:border-[#93C572] hover:text-white bg-transparent'
               }`}
             >
               {copied ? 'Copied ✓' : 'Copy'}

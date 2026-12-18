@@ -304,7 +304,7 @@ export default function StepForm({
           type="button"
           suppressHydrationWarning
           onClick={handleReset}
-          className="px-6 py-2.5 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-zinc-300 hover:text-white hover:border-[#f97316] transition-colors cursor-pointer"
+          className="px-6 py-2.5 rounded-full border border-white/20 text-xs font-semibold uppercase tracking-wider text-zinc-300 hover:text-white hover:border-[#93C572] transition-colors cursor-pointer"
         >
           Send another
         </button>
@@ -338,7 +338,7 @@ export default function StepForm({
           {[1, 2, 3, 4].map((seg) => (
             <div key={seg} className="h-[3px] rounded-full bg-white/10 overflow-hidden relative">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#fdba74] to-[#f97316] origin-left"
+                className="h-full bg-gradient-to-r from-[#C5E5AD] to-[#93C572] origin-left"
                 initial={false}
                 animate={{ scaleX: seg <= step ? 1 : 0 }}
                 transition={{ duration: 0.5, ease: [0.7, 0, 0.2, 1] }}
@@ -383,7 +383,7 @@ export default function StepForm({
                     id="step-question-1"
                     className="font-bold text-[clamp(22px,4vw,30px)] tracking-[-0.03em] leading-[1.2] text-white"
                   >
-                    Hi, what&apos;s your <span className="text-[#f97316]">name</span>?
+                    Hi, what&apos;s your <span className="text-[#93C572]">name</span>?
                   </h3>
                   <label htmlFor="name" className="sr-only">
                     Your Name
@@ -409,13 +409,13 @@ export default function StepForm({
                     placeholder="e.g. John Doe"
                     aria-labelledby="step-question-1"
                     aria-invalid={Boolean(errors.name)}
-                    className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#f97316] text-base sm:text-[20px] font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-3"
+                    className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#93C572] text-base sm:text-[20px] font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-3"
                   />
                   {errors.name && (
                     <motion.p
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center gap-1.5 text-xs text-[#f97316]"
+                      className="flex items-center gap-1.5 text-xs text-[#93C572]"
                     >
                       <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>{errors.name}</span>
@@ -433,7 +433,7 @@ export default function StepForm({
                   >
                     Nice to meet you
                     {form.name.trim() ? `, ${form.name.trim()}` : ''}. What&apos;s your{' '}
-                    <span className="text-[#f97316]">email</span>?
+                    <span className="text-[#93C572]">email</span>?
                   </h3>
                   <label htmlFor="email" className="sr-only">
                     Your Email
@@ -459,13 +459,13 @@ export default function StepForm({
                     placeholder="john@example.com"
                     aria-labelledby="step-question-2"
                     aria-invalid={Boolean(errors.email)}
-                    className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#f97316] text-base sm:text-[20px] font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-3"
+                    className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#93C572] text-base sm:text-[20px] font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-3"
                   />
                   {errors.email && (
                     <motion.p
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center gap-1.5 text-xs text-[#f97316]"
+                      className="flex items-center gap-1.5 text-xs text-[#93C572]"
                     >
                       <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>{errors.email}</span>
@@ -481,7 +481,7 @@ export default function StepForm({
                     id="step-question-3"
                     className="font-bold text-[clamp(22px,4vw,30px)] tracking-[-0.03em] leading-[1.2] text-white"
                   >
-                    What&apos;s this <span className="text-[#f97316]">about</span>?
+                    What&apos;s this <span className="text-[#93C572]">about</span>?
                   </h3>
 
                   <div className="flex flex-wrap gap-2.5 pt-1">
@@ -495,8 +495,8 @@ export default function StepForm({
                           onClick={() => handleChipSelect(chip)}
                           className={`px-4 py-2 rounded-full border text-[13px] font-medium transition-all duration-200 cursor-pointer ${
                             isSelected
-                              ? 'bg-[#f97316] text-black font-semibold border-[#f97316] scale-[1.04] shadow-md shadow-[#f97316]/25'
-                              : 'bg-transparent text-zinc-300 border-white/[0.18] hover:border-[#f97316]/60 hover:text-white'
+                              ? 'bg-[#93C572] text-black font-semibold border-[#93C572] scale-[1.04] shadow-md shadow-[#93C572]/25'
+                              : 'bg-transparent text-zinc-300 border-white/[0.18] hover:border-[#93C572]/60 hover:text-white'
                           }`}
                         >
                           {chip}
@@ -534,7 +534,7 @@ export default function StepForm({
                           }
                         }}
                         placeholder="Specify topic..."
-                        className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#f97316] text-sm sm:text-base font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-2"
+                        className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#93C572] text-sm sm:text-base font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-2"
                       />
                     </motion.div>
                   )}
@@ -543,7 +543,7 @@ export default function StepForm({
                     <motion.p
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center gap-1.5 text-xs text-[#f97316]"
+                      className="flex items-center gap-1.5 text-xs text-[#93C572]"
                     >
                       <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>{errors.subject}</span>
@@ -559,7 +559,7 @@ export default function StepForm({
                     id="step-question-4"
                     className="font-bold text-[clamp(22px,4vw,30px)] tracking-[-0.03em] leading-[1.2] text-white"
                   >
-                    Tell me about your <span className="text-[#f97316]">project</span>.
+                    Tell me about your <span className="text-[#93C572]">project</span>.
                   </h3>
                   <label htmlFor="message" className="sr-only">
                     Your Message
@@ -582,7 +582,7 @@ export default function StepForm({
                     placeholder="A few lines is plenty..."
                     aria-labelledby="step-question-4"
                     aria-invalid={Boolean(errors.message)}
-                    className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#f97316] text-base sm:text-[20px] font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-2 resize-none overflow-y-auto leading-relaxed"
+                    className="w-full bg-transparent border-0 border-b-2 border-white/20 focus:border-[#93C572] text-base sm:text-[20px] font-medium text-white placeholder:text-zinc-600 focus:outline-none transition-colors duration-300 py-2 resize-none overflow-y-auto leading-relaxed"
                   />
                   <div className="flex items-center justify-between text-[11px] text-zinc-500 font-mono">
                     <span>Press Ctrl + Enter to send</span>
@@ -593,7 +593,7 @@ export default function StepForm({
                     <motion.p
                       initial={{ opacity: 0, y: -4 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="flex items-center gap-1.5 text-xs text-[#f97316]"
+                      className="flex items-center gap-1.5 text-xs text-[#93C572]"
                     >
                       <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
                       <span>{errors.message}</span>
@@ -643,7 +643,7 @@ export default function StepForm({
             type="submit"
             suppressHydrationWarning
             disabled={isSubmitting || cooldown > 0}
-            className="px-7 py-2.5 rounded-full bg-[#f97316] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#e55a10] disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed transition-all cursor-pointer shadow-md shadow-[#f97316]/25 flex items-center gap-2 overflow-hidden relative"
+            className="px-7 py-2.5 rounded-full bg-[#93C572] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#7FB45D] disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed transition-all cursor-pointer shadow-md shadow-[#93C572]/25 flex items-center gap-2 overflow-hidden relative"
           >
             <AnimatePresence mode="wait" initial={false}>
               {isSubmitting ? (

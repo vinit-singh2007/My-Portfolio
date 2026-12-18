@@ -168,9 +168,9 @@
 }
 
 .pillButton:hover {
-  border-color: #FF6A1A !important;
-  color: #FF6A1A !important;
-  box-shadow: 0 0 16px rgba(255, 106, 26, 0.2);
+  border-color: #93C572 !important;
+  color: #93C572 !important;
+  box-shadow: 0 0 16px rgba(147, 197, 114, 0.2);
 }
 
 /* ── Card 3: Music (Realistic Turntable Plinth) ── */
@@ -325,7 +325,7 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.8), inset 0 0 4px rgba(0, 0, 0, 0.6);
-  background-color: #FF6A1A;
+  background-color: #93C572;
   z-index: 3;
 }
 
@@ -433,8 +433,8 @@
   width: 0.8cqw;
   height: 1.4cqw;
   border-radius: 0.2cqw;
-  background: #FF6A1A;
-  box-shadow: 0 0 3px #FF6A1A;
+  background: #93C572;
+  box-shadow: 0 0 3px #93C572;
 }
 
 /* Paused vs Playing arm angles */
@@ -789,7 +789,7 @@
 }
 
 .blogLink:hover {
-  color: #FF6A1A !important;
+  color: #93C572 !important;
 }
 
 .blogNote {
@@ -929,10 +929,10 @@
   border-radius: 2px;
 }
 
-/* ── Focus Outline (Theme Orange) ── */
+/* ── Focus Outline (Theme Pista) ── */
 .focusOrange:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #FF6A1A, 0 0 0 4px #0A0A0A;
+  box-shadow: 0 0 0 2px #93C572, 0 0 0 4px #0A0A0A;
 }
 
 /* ── Responsive Breakpoints ── */

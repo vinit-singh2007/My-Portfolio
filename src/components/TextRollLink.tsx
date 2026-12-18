@@ -38,7 +38,7 @@ export default function TextRollLink({
           <span className="text-roll-item text-roll-primary">
             {label}
           </span>
-          {/* Duplicate copy (orange #FF6A1A) - rolls in from bottom on hover/active */}
+          {/* Duplicate copy (pista #93C572) - rolls in from bottom on hover/active */}
           <span aria-hidden="true" className="text-roll-item text-roll-secondary">
             {label}
           </span>

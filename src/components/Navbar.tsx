@@ -169,7 +169,7 @@ export default function Navbar() {
                 onMouseEnter={playNavHoverSound}
                 onPointerEnter={playNavHoverSound}
                 className={`py-2 text-xs font-semibold tracking-[0.2em] uppercase transition-colors ${
-                  activeKey === link.key ? 'text-[#FF6A1A]' : 'text-zinc-300 hover:text-white'
+                  activeKey === link.key ? 'text-[#93C572]' : 'text-zinc-300 hover:text-white'
                 }`}
               >
                 {link.label}

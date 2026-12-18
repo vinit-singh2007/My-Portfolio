@@ -54,8 +54,8 @@ function MarqueePill({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="group/pill inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#141414] text-zinc-300 border border-white/[0.08] shadow-sm select-none transition-all duration-300 cursor-default hover:border-[#FF6A1A]/70 hover:text-[#FF6A1A] hover:bg-[#FF6A1A]/[0.08] hover:shadow-[0_0_15px_rgba(255,106,26,0.22)]">
-      <Icon className="w-4 h-4 text-zinc-400 group-hover/pill:text-[#FF6A1A] transition-colors duration-300 shrink-0" />
+    <div className="group/pill inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#141414] text-zinc-300 border border-white/[0.08] shadow-sm select-none transition-all duration-300 cursor-default hover:border-[#93C572]/70 hover:text-[#93C572] hover:bg-[#93C572]/[0.08] hover:shadow-[0_0_15px_rgba(147,197,114,0.22)]">
+      <Icon className="w-4 h-4 text-zinc-400 group-hover/pill:text-[#93C572] transition-colors duration-300 shrink-0" />
       <span className="whitespace-nowrap">{name}</span>
     </div>
   );
