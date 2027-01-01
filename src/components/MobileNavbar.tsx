@@ -89,16 +89,20 @@ export default function MobileNavbar() {
   const isBlog             = pathname?.startsWith('/blog') || pathname !== '/';
   const shouldReduceMotion = useReducedMotion();
 
-  const [activeId, setActiveId]     = useState<string | null>(null);
-  const [isDragging, setIsDragging] = useState<boolean>(false);
-  const [orbIconIdx, setOrbIconIdx] = useState<number>(0);
-  const [dockW, setDockW]           = useState<number>(304);
+  const [activeId, setActiveId]         = useState<string | null>(null);
+  const [isDragging, setIsDragging]     = useState<boolean>(false);
+  const [orbIconIdx, setOrbIconIdx]     = useState<number>(0);
+  const [dockW, setDockW]               = useState<number>(304);
+  const [isNavVisible, setIsNavVisible] = useState<boolean>(true);
 
-  const navRef         = useRef<HTMLElement | null>(null);
-  const pointerDownX   = useRef<number>(0);
-  const isPointerDown  = useRef<boolean>(false);
-  const didDragRef     = useRef<boolean>(false);
-  const prevShowOrbRef = useRef<boolean>(false);
+  const navRef               = useRef<HTMLElement | null>(null);
+  const pointerDownX         = useRef<number>(0);
+  const isPointerDown        = useRef<boolean>(false);
+  const didDragRef           = useRef<boolean>(false);
+  const prevShowOrbRef       = useRef<boolean>(false);
+  const prevScrollYRef       = useRef<number>(0);
+  const anchorScrollYRef     = useRef<number>(0);
+  const suppressHideUntilRef = useRef<number>(0);
 
   const targetIdxMv   = useMotionValue(0);
   const targetDepthMv = useMotionValue(0);
@@ -136,6 +140,67 @@ export default function MobileNavbar() {
     }
   }, [isBlog, widthMv]);
 
+  // Smart Scroll: hide dock downward on scroll down, reveal on scroll up
+  useEffect(() => {
+    if (isBlog) return;
+
+    const initialY = Math.max(0, window.scrollY);
+    prevScrollYRef.current = initialY;
+    anchorScrollYRef.current = initialY;
+
+    const handleScroll = () => {
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const currentScrollY =
+        maxScrollY > 0
+          ? Math.min(Math.max(0, window.scrollY), maxScrollY)
+          : Math.max(0, window.scrollY);
+      const prevY = prevScrollYRef.current;
+
+      if (currentScrollY <= 40) {
+        setIsNavVisible(true);
+        anchorScrollYRef.current = currentScrollY;
+      } else if (isPointerDown.current || Date.now() < suppressHideUntilRef.current) {
+        setIsNavVisible(true);
+        anchorScrollYRef.current = currentScrollY;
+      } else {
+        const frameDelta = currentScrollY - prevY;
+        if (
+          (frameDelta > 0 && anchorScrollYRef.current > prevY) ||
+          (frameDelta < 0 && anchorScrollYRef.current < prevY)
+        ) {
+          anchorScrollYRef.current = prevY;
+        }
+
+        const deltaFromAnchor = currentScrollY - anchorScrollYRef.current;
+        if (deltaFromAnchor > 8) {
+          setIsNavVisible(false);
+          anchorScrollYRef.current = currentScrollY;
+        } else if (deltaFromAnchor < -8) {
+          setIsNavVisible(true);
+          anchorScrollYRef.current = currentScrollY;
+        }
+      }
+
+      prevScrollYRef.current = currentScrollY;
+    };
+
+    const handleUserScrollIntent = (e: Event) => {
+      if (navRef.current && e.target instanceof Node && navRef.current.contains(e.target)) {
+        return;
+      }
+      suppressHideUntilRef.current = 0;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('touchstart', handleUserScrollIntent, { passive: true });
+    window.addEventListener('wheel', handleUserScrollIntent, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('touchstart', handleUserScrollIntent);
+      window.removeEventListener('wheel', handleUserScrollIntent);
+    };
+  }, [isBlog]);
+
   // Sync clicked icon into Framer Motion orb/notch springs (never moved by page scroll)
   const rawIdx    = activeId ? NAV_ITEMS.findIndex((item) => item.id === activeId) : -1;
   const activeIdx = rawIdx >= 0 ? rawIdx : 0;
@@ -167,6 +232,8 @@ export default function MobileNavbar() {
 
   const navigateToSection = useCallback((id: string) => {
     setActiveId(id);
+    setIsNavVisible(true);
+    suppressHideUntilRef.current = Date.now() + 900;
 
     const reduced  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
@@ -295,11 +362,19 @@ export default function MobileNavbar() {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerEnd}
-      className={`${styles.dockShadowWrap} fixed left-1/2 -translate-x-1/2 z-50 md:hidden select-none touch-none`}
+      className={`${styles.dockShadowWrap} fixed inset-x-0 mx-auto z-50 md:hidden select-none touch-none ${
+        isNavVisible ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
       style={{
-        bottom: 'calc(14px + env(safe-area-inset-bottom, 0px))',
+        bottom: 'calc(6px + env(safe-area-inset-bottom, 0px))',
         width: 'min(86vw, 304px)',
         height: `${DOCK_HEIGHT}px`,
+        transform: isNavVisible
+          ? 'translate3d(0, 0, 0)'
+          : 'translate3d(0, calc(100% + 56px + env(safe-area-inset-bottom, 0px)), 0)',
+        transition: shouldReduceMotion
+          ? 'none'
+          : 'transform 0.38s cubic-bezier(0.16, 1, 0.3, 1)',
       }}
     >
       {/* Floating Liquid Glass Orb nestled inside the concave notch */}
@@ -341,6 +416,7 @@ export default function MobileNavbar() {
               key={item.id}
               href={`#${item.id}`}
               aria-label={item.label}
+              tabIndex={isNavVisible ? undefined : -1}
               onClick={(e) => handleNavClick(e, item.id)}
               aria-current={isCurrent ? 'page' : undefined}
               className="relative z-10 flex-1 flex items-center justify-center transition-colors duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#93C572] rounded-xl text-zinc-400/80 hover:text-zinc-200"

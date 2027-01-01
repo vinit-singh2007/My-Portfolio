@@ -38,10 +38,6 @@ export const SONGS: SongDefinition[] = [
   { artist: 'Travis Scott', title: 'FE!N' },
   { artist: 'Shubh', title: 'We Rollin' },
   { artist: 'The Weeknd', title: 'Popular' },
-  {
-    artist: 'Dhanda Nyoliwala',
-    title: 'Knife Brows (Remix)',
-  },
   // [MORE SONGS I WILL ADD HERE]
 ];
 
